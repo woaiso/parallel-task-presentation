@@ -1,0 +1,471 @@
+/* ── HowToParallel · prefix: .hp- ── */
+
+.hp-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── step 0: three tier overview ── */
+.hp-tiers-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-tiers-title {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text);
+  animation: hp-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-tiers {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+}
+
+.hp-tier-card {
+  flex: 1;
+  border-radius: 24px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: hp-pop 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-tier-card:nth-child(1) { animation-delay: 0ms; background: var(--surface-2); border: 1.5px solid var(--rule); }
+.hp-tier-card:nth-child(2) { animation-delay: 90ms; background: rgba(20,184,166,0.05); border: 1.5px solid rgba(20,184,166,0.2); }
+.hp-tier-card:nth-child(3) { animation-delay: 180ms; background: rgba(20,184,166,0.1); border: 2px solid rgba(20,184,166,0.3); }
+
+.hp-tier-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hp-tier-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.hp-tier-tool {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 14px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.hp-tier-desc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  line-height: 1.5;
+  margin-top: auto;
+}
+
+/* ── step 1: worktree ── */
+.hp-worktree-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 960px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-step-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text);
+  animation: hp-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-step-title span { color: var(--accent); }
+
+.hp-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  background: var(--surface-3);
+  border: 1.5px solid var(--rule);
+  border-radius: 20px;
+  padding: 28px 36px;
+  animation: hp-rise 600ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-tree-line {
+  color: var(--text-2);
+  line-height: 1.8;
+}
+
+.hp-tree-line .hl { color: var(--accent); font-weight: 700; }
+.hp-tree-line .dim { color: var(--text-faint); }
+
+.hp-prompt-card {
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  border-radius: 18px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: hp-rise 600ms 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-prompt-head {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hp-prompt-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hp-prompt-field {
+  padding: 8px 18px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(20,184,166,0.2);
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── step 2: orchestrator flow ── */
+.hp-orch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-flow-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.hp-flow-node {
+  border-radius: 18px;
+  padding: 22px 28px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  animation: hp-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-flow-node--main {
+  flex: 1.2;
+  background: rgba(20,184,166,0.1);
+  border: 2px solid rgba(20,184,166,0.3);
+  color: var(--accent);
+}
+
+.hp-flow-node--sub {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.hp-flow-node--result {
+  flex: 1;
+  background: var(--surface-3);
+  border: 1.5px solid var(--rule);
+  color: var(--text-mute);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.hp-flow-arrow {
+  font-size: 28px;
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.hp-flow-node:nth-child(1) { animation-delay: 0ms; }
+.hp-flow-node:nth-child(3) { animation-delay: 80ms; }
+.hp-flow-node:nth-child(5) { animation-delay: 160ms; }
+
+.hp-roles-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  animation: hp-rise 500ms 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-role-chip {
+  flex: 1;
+  padding: 18px 20px;
+  border-radius: 14px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hp-role-chip--read  { background: rgba(20,184,166,0.07); border: 1.5px solid rgba(20,184,166,0.2); color: var(--accent); }
+.hp-role-chip--write { background: rgba(220,100,60,0.06); border: 1.5px solid rgba(220,100,60,0.2); color: #a86020; }
+.hp-role-chip--test  { background: var(--surface-3); border: 1.5px solid var(--rule); color: var(--text-2); }
+
+/* ── step 3: cloud queue ── */
+.hp-queue-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-queue-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text);
+  animation: hp-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  text-align: center;
+}
+
+.hp-queue-title span { color: var(--accent); }
+
+.hp-capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.hp-cap-card {
+  border-radius: 18px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  animation: hp-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-cap-card:nth-child(1) { animation-delay: 0ms; }
+.hp-cap-card:nth-child(2) { animation-delay: 50ms; }
+.hp-cap-card:nth-child(3) { animation-delay: 100ms; }
+.hp-cap-card:nth-child(4) { animation-delay: 150ms; }
+.hp-cap-card:nth-child(5) { animation-delay: 200ms; }
+.hp-cap-card:nth-child(6) { animation-delay: 250ms; }
+
+.hp-cap-title {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hp-cap-desc {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  line-height: 1.4;
+}
+
+/* ── step 4: concurrency numbers ── */
+.hp-nums-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-nums-title {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text-mute);
+  animation: hp-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-nums-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.hp-num-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  animation: hp-slide 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-num-row:nth-child(1) { animation-delay: 0ms; }
+.hp-num-row:nth-child(2) { animation-delay: 70ms; }
+.hp-num-row:nth-child(3) { animation-delay: 140ms; }
+
+.hp-num-scenario { font-family: var(--font-body); font-size: 26px; font-weight: 600; color: var(--text); }
+
+.hp-num-val {
+  font-family: var(--font-display-en);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: -0.03em;
+}
+
+.hp-num-note { font-family: var(--font-body); font-size: 22px; color: var(--text-mute); }
+
+.hp-experiment-card {
+  width: 100%;
+  padding: 24px 32px;
+  border-radius: 18px;
+  background: rgba(20,184,166,0.07);
+  border: 1.5px solid rgba(20,184,166,0.25);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  animation: hp-rise 500ms 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-exp-badge {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.hp-exp-text {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.hp-exp-text strong { color: var(--accent); }
+
+/* ── step 5: merge strategies ── */
+.hp-merge-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 960px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.hp-merge-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--text);
+  animation: hp-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  text-align: center;
+}
+
+.hp-merge-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 30px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  animation: hp-slide 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hp-merge-row:first-of-type { background: rgba(20,184,166,0.07); border-color: rgba(20,184,166,0.2); }
+.hp-merge-row:nth-child(2) { animation-delay: 0ms; }
+.hp-merge-row:nth-child(3) { animation-delay: 60ms; }
+.hp-merge-row:nth-child(4) { animation-delay: 120ms; }
+.hp-merge-row:nth-child(5) { animation-delay: 180ms; }
+
+.hp-merge-num {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  width: 32px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.hp-merge-name {
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hp-merge-desc {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  margin-top: 4px;
+}
+
+/* ── keyframes ── */
+@keyframes hp-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hp-slide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hp-pop {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}

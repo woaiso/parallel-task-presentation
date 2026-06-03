@@ -1,0 +1,330 @@
+/* ── Coldopen · prefix: .co- ── */
+
+.co-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── step 0: big question ── */
+.co-question-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.co-question {
+  font-family: var(--font-display-cn);
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 1100px;
+  animation: co-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-question-mark {
+  color: var(--accent);
+}
+
+.co-sub {
+  font-family: var(--font-body);
+  font-size: 36px;
+  color: var(--text-mute);
+  animation: co-rise 700ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── step 1: contrast split ── */
+.co-contrast {
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.co-card {
+  flex: 1;
+  border-radius: 28px;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: co-rise 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-card--good {
+  background: linear-gradient(145deg, rgba(20, 184, 166, 0.08), rgba(20, 184, 166, 0.04));
+  border: 1.5px solid rgba(20, 184, 166, 0.25);
+  animation-delay: 0ms;
+}
+
+.co-card--bad {
+  background: rgba(243, 230, 209, 0.6);
+  border: 1.5px solid var(--rule);
+  animation-delay: 100ms;
+}
+
+.co-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 100px;
+  width: fit-content;
+}
+
+.co-card--good .co-card-badge {
+  background: rgba(20, 184, 166, 0.12);
+  color: var(--accent);
+}
+
+.co-card--bad .co-card-badge {
+  background: rgba(220, 150, 80, 0.12);
+  color: #c97a28;
+}
+
+.co-card-num {
+  font-family: var(--font-display-en);
+  font-size: 100px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.co-card--good .co-card-num {
+  color: var(--accent);
+}
+
+.co-card--bad .co-card-num {
+  color: #c97a28;
+}
+
+.co-card-label {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.co-card-detail {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--text-mute);
+  line-height: 1.6;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── step 2: quote hero ── */
+.co-quote-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+  max-width: 1000px;
+  padding: 0 80px;
+}
+
+.co-quote-bar {
+  width: 4px;
+  height: 64px;
+  background: var(--accent);
+  border-radius: 2px;
+  animation: co-grow-bar 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes co-grow-bar {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.co-quote-text {
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  animation: co-rise 700ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-quote-text em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.co-quote-source {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+  animation: co-rise 600ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── step 3: team intro ── */
+.co-team-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  text-align: center;
+}
+
+.co-team-title {
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-mute);
+  animation: co-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  max-width: 860px;
+}
+
+.co-member {
+  background: var(--card-glass-bg);
+  border: 1.5px solid var(--card-glass-border);
+  border-radius: 100px;
+  padding: 18px 36px;
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text);
+  box-shadow: var(--card-shadow);
+  animation: co-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-member:nth-child(1) { animation-delay: 0ms; }
+.co-member:nth-child(2) { animation-delay: 50ms; }
+.co-member:nth-child(3) { animation-delay: 100ms; }
+.co-member:nth-child(4) { animation-delay: 150ms; }
+.co-member:nth-child(5) { animation-delay: 200ms; }
+.co-member:nth-child(6) { animation-delay: 250ms; }
+.co-member:nth-child(7) { animation-delay: 300ms; }
+.co-member:nth-child(8) { animation-delay: 350ms; }
+
+.co-member-accent {
+  color: var(--accent);
+}
+
+/* ── step 4: roadmap ── */
+.co-roadmap-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.co-roadmap-title {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--text-mute);
+  animation: co-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-roadmap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.co-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: co-pop 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.co-node:nth-child(odd) { animation-delay: calc(((var(--i, 0)) / 2) * 80ms); }
+
+.co-node-dot {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-mute);
+  transition: background 400ms, border-color 400ms, color 400ms;
+}
+
+.co-node-dot--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.co-node-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-mute);
+  text-align: center;
+  max-width: 110px;
+  line-height: 1.4;
+}
+
+.co-node-label--active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.co-connector {
+  width: 72px;
+  height: 2px;
+  background: var(--rule);
+  flex-shrink: 0;
+  animation: co-line 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: left;
+}
+
+@keyframes co-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── shared keyframes ── */
+@keyframes co-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes co-pop {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* counter animation */
+.co-counter {
+  display: inline-block;
+}

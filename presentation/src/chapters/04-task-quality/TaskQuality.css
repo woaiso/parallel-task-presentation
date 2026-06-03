@@ -1,0 +1,450 @@
+/* ── TaskQuality · prefix: .tq- ── */
+
+.tq-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── shared: section header ── */
+.tq-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.tq-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  animation: tq-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-title {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  animation: tq-rise 600ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── step 0: 82% stat ── */
+.tq-stat-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  text-align: center;
+  max-width: 1000px;
+}
+
+.tq-big-num {
+  font-family: var(--font-display-en);
+  font-size: 200px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  animation: tq-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-stat-label {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+  animation: tq-rise 600ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-stat-sub {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  animation: tq-rise 600ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── step 1: context rot chart ── */
+.tq-rot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.tq-chart-area {
+  width: 100%;
+  height: 260px;
+  position: relative;
+}
+
+.tq-chart-area svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tq-rot-stats {
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+}
+
+.tq-rot-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: tq-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-rot-stat:nth-child(1) { animation-delay: 400ms; }
+.tq-rot-stat:nth-child(2) { animation-delay: 500ms; }
+
+.tq-rot-stat-num {
+  font-family: var(--font-display-en);
+  font-size: 64px;
+  font-weight: 900;
+  color: #c0532a;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tq-rot-stat-label {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+/* ── step 2: strategies ── */
+.tq-strategies-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.tq-strategy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px 36px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  border-radius: 20px;
+  animation: tq-slide 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 2px 10px rgba(67,48,43,0.05);
+}
+
+.tq-strategy-row:nth-child(1) { animation-delay: 0ms; }
+.tq-strategy-row:nth-child(2) { animation-delay: 80ms; }
+.tq-strategy-row:nth-child(3) { animation-delay: 160ms; }
+.tq-strategy-row:nth-child(4) { animation-delay: 240ms; }
+
+.tq-strategy-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.tq-strategy-text {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.tq-strategy-text code {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  background: var(--surface-3);
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--accent);
+}
+
+/* ── step 3: lost in middle ── */
+.tq-middle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  max-width: 960px;
+}
+
+.tq-context-bar {
+  width: 100%;
+  height: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  animation: tq-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-ctx-start {
+  flex: 2;
+  background: rgba(20,184,166,0.2);
+  border: 2px solid rgba(20,184,166,0.4);
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tq-ctx-middle {
+  flex: 5;
+  background: rgba(220,100,60,0.08);
+  border: 2px solid rgba(220,100,60,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  color: #c0532a;
+  font-weight: 700;
+  position: relative;
+}
+
+.tq-ctx-end {
+  flex: 2;
+  background: rgba(20,184,166,0.2);
+  border: 2px solid rgba(20,184,166,0.4);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.tq-middle-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  animation: tq-rise 600ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-middle-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text);
+}
+
+.tq-middle-rule-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── step 4: verifiability table ── */
+.tq-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1060px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.tq-table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  border-radius: 16px;
+  animation: tq-slide 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-table-row:nth-child(1) { animation-delay: 0ms; }
+.tq-table-row:nth-child(2) { animation-delay: 60ms; }
+.tq-table-row:nth-child(3) { animation-delay: 120ms; }
+.tq-table-row:nth-child(4) { animation-delay: 180ms; }
+.tq-table-row:nth-child(5) { animation-delay: 240ms; }
+.tq-table-row:nth-child(6) { animation-delay: 300ms; }
+
+.tq-table-row--good { background: rgba(20,184,166,0.06); border: 1.5px solid rgba(20,184,166,0.18); }
+.tq-table-row--warn { background: rgba(220,150,60,0.06); border: 1.5px solid rgba(220,150,60,0.2); }
+.tq-table-row--bad  { background: rgba(220,60,60,0.05); border: 1.5px solid rgba(220,60,60,0.18); }
+
+.tq-table-task {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tq-table-level {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tq-table-level--high { color: var(--accent); }
+.tq-table-level--low  { color: #c0532a; }
+
+.tq-table-result {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* ── step 5: circuit breaker ── */
+.tq-breaker-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  text-align: center;
+  max-width: 900px;
+}
+
+.tq-breaker-val {
+  font-family: var(--font-display-en);
+  font-size: 140px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  animation: tq-pop 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-breaker-label {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text);
+  animation: tq-rise 600ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-breaker-code {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  padding: 20px 36px;
+  background: var(--surface-3);
+  border-radius: 16px;
+  color: var(--accent);
+  animation: tq-rise 600ms 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  border: 1.5px solid var(--rule);
+}
+
+/* ── step 6: overview ── */
+.tq-overview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 var(--stage-pad-x);
+  box-sizing: border-box;
+}
+
+.tq-overview-title {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text-mute);
+  animation: tq-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tq-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.tq-overview-chip {
+  padding: 20px 16px;
+  border-radius: 16px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1.5px solid var(--rule);
+  color: var(--text-2);
+  animation: tq-pop 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  line-height: 1.4;
+}
+
+.tq-overview-chip--covered {
+  background: rgba(20,184,166,0.08);
+  border-color: rgba(20,184,166,0.2);
+  color: var(--accent);
+}
+
+.tq-overview-chip:nth-child(1) { animation-delay: 0ms; }
+.tq-overview-chip:nth-child(2) { animation-delay: 40ms; }
+.tq-overview-chip:nth-child(3) { animation-delay: 80ms; }
+.tq-overview-chip:nth-child(4) { animation-delay: 120ms; }
+.tq-overview-chip:nth-child(5) { animation-delay: 160ms; }
+.tq-overview-chip:nth-child(6) { animation-delay: 200ms; }
+.tq-overview-chip:nth-child(7) { animation-delay: 240ms; }
+.tq-overview-chip:nth-child(8) { animation-delay: 280ms; }
+
+/* ── keyframes ── */
+@keyframes tq-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tq-slide {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tq-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* chart path draw animation */
+.tq-line-path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: tq-draw 1200ms 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes tq-draw {
+  to { stroke-dashoffset: 0; }
+}
